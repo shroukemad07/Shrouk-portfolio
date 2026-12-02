@@ -295,10 +295,18 @@ button {
    LETTER-BY-LETTER HEADING ASSEMBLY
    ========================================================================== */
 
+[data-assemble] .word-wrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 [data-assemble] .char-wrap {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
+  /* Keep descenders / diacritics from being clipped by the tight heading line-height */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
 [data-assemble] .char {
@@ -679,11 +687,15 @@ body[data-bg="orange"] .rail-tick.is-active {
   font-family: var(--font-display);
   font-size: clamp(3rem, 9.8vw, 8.6rem);
   font-weight: 700;
-  line-height: 0.92;
+  line-height: 1.04;
   letter-spacing: -0.03em;
   text-transform: uppercase;
   text-align: center;
   margin: 0;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 .hero-bottom {
@@ -745,6 +757,7 @@ body[data-bg="orange"] .rail-tick.is-active {
   width: 100%;
   max-height: 68svh;
   object-fit: cover;
+  object-position: center 18%;
   border-radius: 18px;
   border: 1px solid var(--glass-border);
 }
@@ -759,10 +772,14 @@ body[data-bg="orange"] .rail-tick.is-active {
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 4.5vw, 3.8rem);
   font-weight: 700;
-  line-height: 0.98;
+  line-height: 1.05;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   margin: 0 0 1.25rem;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 .about-body {
@@ -776,19 +793,32 @@ body[data-bg="orange"] .rail-tick.is-active {
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 5.2vw, 4.6rem);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.08;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   max-width: 22ch;
   margin: 0;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 @media (max-width: 860px) {
   .about-grid {
     grid-template-columns: 1fr;
   }
+  /* Phone: show the portrait as a centred square, not a wide cropped strip,
+     so the face stays fully in frame. */
+  .about-portrait-col {
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto;
+  }
   .about-portrait {
-    max-height: 34svh;
+    max-height: none;
+    aspect-ratio: 1 / 1;
+    object-position: center 18%;
   }
 }
 
@@ -850,10 +880,14 @@ body[data-bg="orange"] .rail-tick.is-active {
   font-family: var(--font-display);
   font-size: clamp(3.2rem, 9.5vw, 8.2rem);
   font-weight: 700;
-  line-height: 0.94;
+  line-height: 1.04;
   letter-spacing: -0.025em;
   text-transform: uppercase;
   margin: 0 0 0.75rem;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 .outline-chars {
@@ -1004,8 +1038,10 @@ body[data-bg="orange"] .rail-tick.is-active {
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 6.5vw, 5rem);
   font-weight: 700;
+  line-height: 1.05;
   text-align: center;
   margin: 0 0 2rem;
+  text-wrap: balance;
 }
 
 .services-scattered {
@@ -1172,8 +1208,12 @@ body[data-bg="orange"] .rail-tick.is-active {
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 5vw, 4.4rem);
   font-weight: 700;
-  line-height: 0.96;
+  line-height: 1.05;
   margin: 0 0 1.25rem;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 .product-subtext {
@@ -1222,11 +1262,15 @@ body[data-bg="orange"] .rail-tick.is-active {
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 7.1vw, 6.6rem);
   font-weight: 700;
-  line-height: 0.96;
+  line-height: 1.05;
   letter-spacing: -0.025em;
   text-transform: uppercase;
   white-space: nowrap;
   margin: 0 0 2rem;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 @media (max-width: 640px) {
@@ -1701,13 +1745,14 @@ body[data-bg="orange"] .rail-tick.is-active {
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 8.5vw, 6.8rem);
   font-weight: 700;
-  line-height: 0.92;
+  line-height: 1.04;
   letter-spacing: -0.03em;
   text-transform: uppercase;
   margin: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-wrap: balance;
 }
 
 .vortex-title-copper {

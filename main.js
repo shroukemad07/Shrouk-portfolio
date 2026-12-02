@@ -33,23 +33,31 @@
      -------------------------------------------------------------------------- */
   function splitTextForAssembly(el) {
     let charIndex = 0;
+    const makeChar = (ch) => {
+      const wrap = document.createElement('span');
+      wrap.className = 'char-wrap';
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = ch;
+      span.style.transitionDelay = `${Math.min(charIndex * 16, 360)}ms`;
+      charIndex++;
+      wrap.appendChild(span);
+      return wrap;
+    };
     const processNode = (node) => {
       if (node.nodeType === Node.TEXT_NODE) {
-        const text = node.textContent;
         const frag = document.createDocumentFragment();
-        for (const ch of text) {
-          if (ch === ' ' || ch === '\n' || ch === '\t') {
-            frag.appendChild(document.createTextNode(ch));
+        // Group letters by word so headings break only at word boundaries
+        // on narrow screens, never in the middle of a word.
+        for (const token of node.textContent.split(/(\s+)/)) {
+          if (!token) continue;
+          if (/^\s+$/.test(token)) {
+            frag.appendChild(document.createTextNode(token));
           } else {
-            const wrap = document.createElement('span');
-            wrap.className = 'char-wrap';
-            const span = document.createElement('span');
-            span.className = 'char';
-            span.textContent = ch;
-            span.style.transitionDelay = `${Math.min(charIndex * 16, 360)}ms`;
-            charIndex++;
-            wrap.appendChild(span);
-            frag.appendChild(wrap);
+            const word = document.createElement('span');
+            word.className = 'word-wrap';
+            for (const ch of token) word.appendChild(makeChar(ch));
+            frag.appendChild(word);
           }
         }
         return frag;
