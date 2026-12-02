@@ -463,19 +463,19 @@
   function getAssistantReply(query) {
     const q = query.toLowerCase();
     if (q.includes('who') || q.includes('shrouk') || q.includes('about') || q.includes('من هي') || q.includes('شروق')) {
-      return 'Shrouk Emad Hamdy is a second-year Biotechnology student at Faculty of Science, Damietta University (based in Old Damietta, Egypt). She is Co-founder of Engazny, Head of Media at CEO Vortex, a private tutor, and an Egyptian Red Crescent volunteer.';
+      return 'Shrouk Emad Hamdy is a Biotechnology student at Faculty of Science, Damietta University (based in Old Damietta, Egypt). She is the founder of Engazny, Head of Media at CEO Vortex, a private tutor, and an Egyptian Red Crescent volunteer.';
     }
     if (q.includes('engazny') || q.includes('انجزني') || q.includes('product') || q.includes('startup')) {
-      return 'Engazny is a platform co-founded by Shrouk that connects clients with trusted home-maintenance technicians. It joined the Creativa incubation track in 2026.';
+      return 'Engazny is a platform founded by Shrouk for home maintenance and repair. Photograph the fault, get a price, book a trusted technician. It joined the Creativa incubation track in 2026.';
     }
     if (q.includes('tutor') || q.includes('igcse') || q.includes('ict') || q.includes('evm') || q.includes('gulf') || q.includes('دروس')) {
-      return 'Shrouk has 3+ years of private tutoring experience. She currently teaches ICT and EVM to a Year 10 IGCSE student and is open to online IGCSE students from the Gulf.';
+      return 'Shrouk has 3+ years of private tutoring experience. She teaches IGCSE students and is open to online IGCSE students from the Gulf.';
     }
     if (q.includes('sickle') || q.includes('ai') || q.includes('hackathon') || q.includes('rain')) {
-      return 'In 2025, Shrouk and her team built SickleGuide (an AI project for sickle cell anemia) in her first AI hackathon. She also has Rain Project scheduled for evaluation on 10 December 2026.';
+      return 'In 2025, Shrouk and her team built SickleGuide (an AI guide for sickle cell anemia) in her first AI hackathon. She also has Rain Project scheduled for evaluation in December 2026.';
     }
     if (q.includes('red crescent') || q.includes('volunteer') || q.includes('mckinsey') || q.includes('vortex')) {
-      return 'Shrouk volunteers with the Egyptian Red Crescent (Damietta branch, including Safety & Security during Emergencies training on 24–25 Nov 2026), leads media for CEO Vortex, and joined McKinsey Forward (finishing core courses by 15 Dec 2026).';
+      return 'Shrouk volunteers with the Egyptian Red Crescent (Damietta branch, including Safety & Security during Emergencies training, November 2026), leads media for CEO Vortex, and joined McKinsey Forward (finishing December 2026).';
     }
     if (q.includes('contact') || q.includes('email') || q.includes('linkedin') || q.includes('تواصل') || q.includes('ايميل')) {
       return 'You can reach Shrouk at shroukemadhamdi07@gmail.com or connect with her on LinkedIn (linkedin.com/in/shrouk-emad-386458422/).';
@@ -483,7 +483,7 @@
     if (q.includes('space') || q.includes('music') || q.includes('hobby') || q.includes('beyond') || q.includes('interest')) {
       return 'Outside of study, Shrouk loves space & astronomy, reading, music (Amir Eid, Cairokee, Massar Egbari), volunteering, youth leadership, and designing on Canva.';
     }
-    return 'I can share details about Shrouk’s Biotechnology studies, Engazny, IGCSE ICT/EVM tutoring, SickleGuide, Red Crescent volunteering, or how to contact her!';
+    return 'I can share details about Shrouk’s Biotechnology studies, Engazny, IGCSE tutoring, SickleGuide, Red Crescent volunteering, or how to contact her!';
   }
 
   function appendMessage(text, type) {

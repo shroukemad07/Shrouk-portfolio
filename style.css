@@ -1765,3 +1765,45 @@ body[data-bg="orange"] .rail-tick.is-active {
   text-transform: uppercase;
   color: rgba(243, 240, 233, 0.5);
 }
+
+/* ==========================================================================
+   ARABIC TRANSLATION BLOCK & WORK LINKS (added Dec 2026)
+   ========================================================================== */
+
+.arabic-scene {
+  align-items: center;
+}
+
+.arabic-block {
+  max-width: 640px;
+  direction: rtl;
+  text-align: right;
+}
+
+.arabic-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: var(--ink-primary);
+}
+
+.arabic-lines {
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.9;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.work-link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 2px;
+  text-decoration: none;
+}
