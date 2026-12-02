@@ -176,6 +176,7 @@
   const modalTitle = document.getElementById('modal-title');
   const modalCat = document.getElementById('modal-cat');
   const modalDesc = document.getElementById('modal-desc');
+  const modalDescAr = document.getElementById('modal-desc-ar');
   const modalClose = document.getElementById('modal-close');
   const modalBackdrop = document.getElementById('modal-backdrop');
 
@@ -189,6 +190,7 @@
       modalTitle.textContent = btn.dataset.project || '';
       modalCat.textContent = btn.dataset.cat || '';
       modalDesc.textContent = btn.dataset.desc || '';
+      if (modalDescAr) modalDescAr.textContent = btn.dataset.descAr || '';
       projectModal.classList.add('is-open');
       projectModal.setAttribute('aria-hidden', 'false');
     });
@@ -470,14 +472,39 @@
 
   function getAssistantReply(query) {
     const q = query.toLowerCase();
-    if (q.includes('who') || q.includes('shrouk') || q.includes('about') || q.includes('من هي') || q.includes('شروق')) {
+    const isArabic = /[\u0600-\u06FF]/.test(query);
+    if (isArabic) {
+      if (q.includes('شروق') || q.includes('من هي') || q.includes('مين') || q.includes('عنها')) {
+        return 'شروق عماد حمدي، طالبة تكنولوجيا حيوية في كلية العلوم، جامعة دمياط، من دمياط القديمة. مؤسِّسة إنجزني، وقائدة الميديا في CEO Vortex، ومدرِّسة خاص، ومتطوعة في الهلال الأحمر المصري.';
+      }
+      if (q.includes('انجزني') || q.includes('إنجزني') || q.includes('منتج') || q.includes('شركة')) {
+        return 'إنجزني منصة أسستها شروق لصيانة المنازل وإصلاحها. صور العطل، اعرف السعر، واحجز فني موثوق. انضمت لحاضنة Creativa في 2026.';
+      }
+      if (q.includes('دروس') || q.includes('تدريس') || q.includes('مدرسة') || q.includes('igcse')) {
+        return 'شروق بتدرّس خاص من 3 سنين وأكتر. بتدرّس طلبة IGCSE أونلاين.';
+      }
+      if (q.includes('sickle') || q.includes('ذكاء') || q.includes('هاكاثون') || q.includes('مطر')) {
+        return 'في 2025 بنت شروق مع فريق SickleGuide، دليل ذكاء اصطناعي لأنيميا الخلايا المنجلية، في أول هاكاثون ذكاء اصطناعي. ومشروع المطر كان تقييمه في ديسمبر 2026.';
+      }
+      if (q.includes('هلال') || q.includes('تطوع') || q.includes('ماكينزي') || q.includes('vortex')) {
+        return 'شروق متطوعة في الهلال الأحمر المصري، فرع دمياط، ومنها تدريب الأمن والسلامة أثناء الطوارئ في نوفمبر 2026، وبتقود الميديا في CEO Vortex، وانضمت لـ McKinsey Forward.';
+      }
+      if (q.includes('تواصل') || q.includes('ايميل') || q.includes('إيميل') || q.includes('لينكد')) {
+        return 'تقدر توصل لشروق على shroukemadhamdi07@gmail.com أو على LinkedIn (linkedin.com/in/shrouk-emad-386458422/).';
+      }
+      if (q.includes('فضاء') || q.includes('موسيقى') || q.includes('هواية') || q.includes('قراءة')) {
+        return 'بعيد عن الدراسة، شروق بتحب الفضاء والفلك، والقراءة، والموسيقى (أمير عيد وكايروكي ومسار إجباري)، والتطوع، والتصميم على Canva.';
+      }
+      return 'أقدر أقولك عن دراسة شروق في التكنولوجيا الحيوية، أو إنجزني، أو التدريس، أو SickleGuide، أو تطوع الهلال الأحمر، أو إزاي تتواصل معاها!';
+    }
+    if (q.includes('who') || q.includes('shrouk') || q.includes('about')) {
       return 'Shrouk Emad Hamdy is a Biotechnology student at Faculty of Science, Damietta University (based in Old Damietta, Egypt). She is the founder of Engazny, Head of Media at CEO Vortex, a private tutor, and an Egyptian Red Crescent volunteer.';
     }
-    if (q.includes('engazny') || q.includes('انجزني') || q.includes('product') || q.includes('startup')) {
+    if (q.includes('engazny') || q.includes('product') || q.includes('startup')) {
       return 'Engazny is a platform founded by Shrouk for home maintenance and repair. Photograph the fault, get a price, book a trusted technician. It joined the Creativa incubation track in 2026.';
     }
-    if (q.includes('tutor') || q.includes('igcse') || q.includes('ict') || q.includes('evm') || q.includes('gulf') || q.includes('دروس')) {
-      return 'Shrouk has 3+ years of private tutoring experience. She teaches IGCSE students and is open to online IGCSE students from the Gulf.';
+    if (q.includes('tutor') || q.includes('igcse') || q.includes('ict') || q.includes('evm')) {
+      return 'Shrouk has 3+ years of private tutoring experience. She teaches IGCSE students online.';
     }
     if (q.includes('sickle') || q.includes('ai') || q.includes('hackathon') || q.includes('rain')) {
       return 'In 2025, Shrouk and her team built SickleGuide (an AI guide for sickle cell anemia) in her first AI hackathon. She also has Rain Project scheduled for evaluation in December 2026.';
@@ -485,7 +512,7 @@
     if (q.includes('red crescent') || q.includes('volunteer') || q.includes('mckinsey') || q.includes('vortex')) {
       return 'Shrouk volunteers with the Egyptian Red Crescent (Damietta branch, including Safety & Security during Emergencies training, November 2026), leads media for CEO Vortex, and joined McKinsey Forward (finishing December 2026).';
     }
-    if (q.includes('contact') || q.includes('email') || q.includes('linkedin') || q.includes('تواصل') || q.includes('ايميل')) {
+    if (q.includes('contact') || q.includes('email') || q.includes('linkedin')) {
       return 'You can reach Shrouk at shroukemadhamdi07@gmail.com or connect with her on LinkedIn (linkedin.com/in/shrouk-emad-386458422/).';
     }
     if (q.includes('space') || q.includes('music') || q.includes('hobby') || q.includes('beyond') || q.includes('interest')) {
@@ -575,7 +602,8 @@
           x: Math.cos(angle) * r,
           y: Math.sin(angle) * r,
           z: 6 - Math.random() * 90,
-          color: i % 4 === 0 ? '#ffd6a1' : i % 3 === 0 ? '#f3f0e9' : '#7fddf1'
+          color: i % 4 === 0 ? '#ffd6a1' : i % 3 === 0 ? '#f3f0e9' : '#7fddf1',
+          colorLight: i % 4 === 0 ? '#b97946' : i % 3 === 0 ? '#141e30' : '#1d5bd6'
         };
       });
 
@@ -617,7 +645,8 @@
         camX += (targetX - camX) * 0.05;
         camY += (targetY - camY) * 0.05;
 
-        ctx.fillStyle = '#060a12';
+        const isLight = document.body.dataset.theme === 'light';
+        ctx.fillStyle = isLight ? '#f6f1e8' : '#060a12';
         ctx.fillRect(0, 0, vw, vh);
 
         const fov = warping ? 560 : 420;
@@ -646,8 +675,8 @@
           ctx.beginPath();
           ctx.arc(sx, sy, sr, 0, Math.PI * 2);
           ctx.strokeStyle = r.isCyan
-            ? `rgba(127, 221, 241, ${alpha.toFixed(3)})`
-            : `rgba(233, 165, 93, ${(alpha * 0.85).toFixed(3)})`;
+            ? (isLight ? `rgba(29, 91, 214, ${alpha.toFixed(3)})` : `rgba(127, 221, 241, ${alpha.toFixed(3)})`)
+            : (isLight ? `rgba(185, 121, 70, ${(alpha * 0.85).toFixed(3)})` : `rgba(233, 165, 93, ${(alpha * 0.85).toFixed(3)})`);
           ctx.lineWidth = Math.max(0.8, 3.2 / depth);
           ctx.stroke();
         }
@@ -672,7 +701,7 @@
 
           const size = Math.max(0.8, (1 - depth / 95) * 2.6);
           ctx.globalAlpha = Math.max(0.1, Math.min(0.9, 1 - depth / 90));
-          ctx.fillStyle = p.color;
+          ctx.fillStyle = isLight ? p.colorLight : p.color;
           ctx.fillRect(px, py, size, size);
         }
         ctx.globalAlpha = 1;

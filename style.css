@@ -1811,6 +1811,68 @@ body[data-bg="orange"] .rail-tick.is-active {
   color: rgba(243, 240, 233, 0.5);
 }
 
+.menu-text-ar {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.modal-desc-ar {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--ink-muted);
+  margin: 0.75rem 0 0;
+  text-align: right;
+}
+
+.vortex-arabic {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(243, 240, 233, 0.85);
+  margin: 0 0 2rem;
+  text-align: center;
+}
+
+/* Vortex portal follows the light / dark theme too */
+body[data-theme="light"] .vortex-portal {
+  background: #f6f1e8;
+}
+
+body[data-theme="light"] .vortex-kicker {
+  color: #1d5bd6;
+}
+
+body[data-theme="light"] .vortex-title {
+  color: #141e30;
+}
+
+body[data-theme="light"] .vortex-hairline {
+  background: rgba(29, 91, 214, 0.45);
+}
+
+body[data-theme="light"] .vortex-subtitle {
+  color: rgba(20, 30, 48, 0.78);
+}
+
+body[data-theme="light"] .vortex-arabic {
+  color: rgba(20, 30, 48, 0.8);
+}
+
+body[data-theme="light"] .vortex-enter-btn {
+  background: rgba(29, 91, 214, 0.1);
+  border-color: rgba(29, 91, 214, 0.45);
+  color: #141e30;
+}
+
+body[data-theme="light"] .vortex-enter-btn:hover {
+  background: rgba(29, 91, 214, 0.2);
+  border-color: #1d5bd6;
+}
+
+body[data-theme="light"] .vortex-hint {
+  color: rgba(20, 30, 48, 0.5);
+}
+
 /* ==========================================================================
    ARABIC TRANSLATION BLOCK & WORK LINKS (added Dec 2026)
    ========================================================================== */
@@ -1838,6 +1900,15 @@ body[data-bg="orange"] .rail-tick.is-active {
   line-height: 1.9;
   color: var(--ink-muted);
   margin: 0;
+}
+
+/* Arabic block on the orange Engazny background needs dark text */
+.z-scene[data-bg="orange"] .arabic-title {
+  color: var(--navy-ink);
+}
+
+.z-scene[data-bg="orange"] .arabic-lines {
+  color: var(--navy-ink-muted);
 }
 
 .work-link {
