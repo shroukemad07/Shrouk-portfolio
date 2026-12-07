@@ -939,6 +939,24 @@ body[data-bg="orange"] .rail-tick.is-active {
   display: block;
 }
 
+.milestone-logo-lg {
+  height: 96px;
+}
+
+.milestone-photo {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border-radius: 14px;
+  margin-bottom: 0.75rem;
+  display: block;
+  border: 1px solid var(--glass-border);
+}
+
+.milestone-photo-portrait {
+  max-width: 190px;
+}
+
 .milestone-text {
   font-size: clamp(1.05rem, 1.6vw, 1.32rem);
   line-height: 1.5;
