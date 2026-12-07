@@ -930,6 +930,15 @@ body[data-bg="orange"] .rail-tick.is-active {
   color: var(--ink-primary);
 }
 
+.milestone-logo {
+  height: 72px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
 .milestone-text {
   font-size: clamp(1.05rem, 1.6vw, 1.32rem);
   line-height: 1.5;
