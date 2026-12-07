@@ -1979,3 +1979,70 @@ body[data-theme="light"] .vortex-hint {
   padding-bottom: 2px;
   text-decoration: none;
 }
+
+/* Journey by year: one scene per year, milestones in a compact grid */
+.year-card {
+  max-width: 780px;
+  flex: 1 1 auto;
+  /* Safety net: on short viewports the card scrolls instead of clipping */
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.year-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 1.6rem;
+}
+
+.year-item {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 0.7rem;
+  min-width: 0;
+}
+
+.year-item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.year-item-logo {
+  height: 20px;
+  width: auto;
+  max-width: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.year-item-label {
+  margin: 0;
+}
+
+.year-item-text {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.year-item-text-ar {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  margin: 0.35rem 0 0;
+  text-align: right;
+}
+
+.year-item .proof-link {
+  margin-top: 0.45rem;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 767px) {
+  .year-items {
+    grid-template-columns: 1fr;
+  }
+}
