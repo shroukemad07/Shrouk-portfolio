@@ -937,6 +937,14 @@ body[data-bg="orange"] .rail-tick.is-active {
   margin: 0;
 }
 
+.milestone-text-ar {
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  line-height: 1.7;
+  color: var(--ink-muted);
+  margin: 0.6rem 0 0;
+  text-align: right;
+}
+
 .inline-poll {
   margin-top: 1.5rem;
   padding-top: 1.15rem;
@@ -1145,6 +1153,14 @@ body[data-bg="orange"] .rail-tick.is-active {
   font-size: 0.95rem;
   color: var(--ink-muted);
   margin: 0 0 1rem;
+}
+
+.work-desc-ar {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  margin: 0 0 1rem;
+  text-align: right;
 }
 
 .view-project-btn {
